@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tieghi • Catálogo</title>
+  <style>
+    :root{
+      --bg:#07070c;
+      --panel:rgba(15,16,26,.55);
+      --stroke:rgba(255,255,255,.08);
+      --text:#e9e9ff;
+      --muted:#a9a9c9;
+      --c1:#00e5ff;
+      --c2:#ff2bd6;
+      --c3:#7c4dff;
+      --radius:18px;
+      --glow: 0 0 18px rgba(0,229,255,.35), 0 0 28px rgba(255,43,214,.16);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 10%, rgba(0,229,255,.18), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(255,43,214,.14), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(124,77,255,.12), transparent 60%),
+        var(--bg);
+      min-height:100svh;
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(7,7,12,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .top{
+      width:min(1100px, 100%);
+      margin:0 auto;
+      padding:14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+
+.logo{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid rgba(0,229,255,.4);
+  box-shadow: 0 0 12px rgba(0,229,255,.4);
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+    .brand h1{font-size:16px;margin:0;letter-spacing:.3px}
+    .brand p{margin:2px 0 0 0;color:var(--muted);font-size:12px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .a{
+      text-decoration:none;color:var(--text);
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      padding:10px 12px;border-radius:999px;
+      font-size:12px;
+      transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
+      white-space:nowrap;
+    }
+    .a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(0,229,255,.35);
+      box-shadow: 0 0 16px rgba(0,229,255,.14);
+    }
+    main{
+      width:min(1100px, 100%);
+      margin:0 auto;
+      padding:18px 14px 40px;
+    }
+    .hero{
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      padding:16px;
+      background: var(--panel);
+      box-shadow: var(--glow);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .hero h2{margin:0;font-size:18px}
+    .hero .row{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .input, .select{
+      flex:1 1 240px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:12px;
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+    }
+    .grid{
+      margin-top:16px;
+      display:grid;
+      gap:14px;
+      grid-template-columns: repeat( auto-fit, minmax(220px, 1fr) );
+    }
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      background: rgba(15,16,26,.45);
+      overflow:hidden;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,43,214,.25);
+      box-shadow: 0 0 18px rgba(255,43,214,.10), 0 0 18px rgba(0,229,255,.10);
+    }
+    .img{
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, rgba(0,229,255,.18), rgba(255,43,214,.12));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color: rgba(233,233,255,.85);
+      font-size:12px;
+      padding:10px;
+      text-align:center;
+    }
+    .content{padding:12px}
+    .title{margin:0;font-size:14px;line-height:1.25}
+    .meta{margin:6px 0 10px;color:var(--muted);font-size:12px}
+    .price{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background: linear-gradient(135deg, rgba(0,229,255,.22), rgba(255,43,214,.14));
+      border:1px solid rgba(0,229,255,.28);
+      font-size:12px;
+      margin-bottom:10px;
+    }
+    .btns{display:flex;gap:10px}
+    .btn{
+      flex:1;
+      text-decoration:none;
+      color:var(--text);
+      text-align:center;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      font-size:12px;
+      transition: border-color .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover{
+      border-color: rgba(0,229,255,.35);
+      box-shadow: 0 0 14px rgba(0,229,255,.14);
+    }
+    .empty{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+      padding:14px;
+      border:1px dashed rgba(255,255,255,.12);
+      border-radius:14px;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">   
+        <img src="" alt="Tieghi Games">
+    </div>
+    
+      <div>
+        <h1>Tieghi Games</h1>
+        <p>Catálogo • Clique e chame no WhatsApp</p>
+      </div>
+    </div>
+    <nav class="actions">
+      <a class="a" href="links.html">← Voltar aos links</a>
+      <a class="a" href="" target="_blank" rel="noopener">Instagram</a>
+      <a class="a" href="https://wa.me/WHATSAPP_NUMERO?text=tieghigames."
+         target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Produtos em destaque</h2>
+    <div class="row">
+      <input id="busca" class="input" placeholder="Buscar (ex.: 'PS4', 'Funko', 'Controle'...)" />
+      <select id="categoria" class="select">
+        <option value="all">Todas as categorias</option>
+      </select>
+    </div>
+  </section>
+
+  <section id="grid" class="grid"></section>
+  <div id="empty" class="empty">Nenhum produto encontrado. Tente outra busca ou categoria.</div>
+</main>
+
+<script>
+  // ✅ Troque pelo WhatsApp real (DDI+DDD+numero): ex 5514999999999
+  const WHATSAPP_NUMERO = "5514999999999";
+
+  // ✅ Produtos de exemplo — edite à vontade
+  const produtos = [
+    {
+      id: 1,
+      nome: "The Last of Us Part II (PS4) - Mídia Física",
+      preco: "R$ 129,90",
+      categoria: "Jogos",
+      imagem: "", // se quiser, coloque URL de imagem aqui
+      instaLink: ""
+    },
+    {
+      id: 2,
+      nome: "Controle DualShock 4 (PS4) - Seminovo",
+      preco: "R$ 189,90",
+      categoria: "Acessórios",
+      imagem: "",
+      instaLink: ""
+    },
+    {
+      id: 3,
+      nome: "Funko Pop! (Geek) - Edição Especial",
+      preco: "R$ 159,90",
+      categoria: "Geek",
+      imagem: "",
+      instaLink: ""
+    },
+    {
+      id: 4,
+      nome: "Mouse Gamer RGB - 7200 DPI",
+      preco: "R$ 99,90",
+      categoria: "Periféricos",
+      imagem: "",
+      instaLink: ""
+    },
+    {
+      id: 5,
+      nome: "Camiseta Gamer Neon - Tam. M/G/GG",
+      preco: "R$ 69,90",
+      categoria: "Vestuário",
+      imagem: "",
+      instaLink: ""
+    },
+    {
+      id: 6,
+      nome: "Headset Gamer Surround - Microfone",
+      preco: "R$ 149,90",
+      categoria: "Periféricos",
+      imagem: "",
+      instaLink: ""
+    }
+  ];
+
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("empty");
+  const busca = document.getElementById("busca");
+  const categoria = document.getElementById("categoria");
+
+  function waLink(prod) {
+    const msg = `Olá! Tenho interesse no produto: ${prod.nome} (${prod.preco}). Ainda está disponível?`;
+    return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function renderCats() {
+    const cats = Array.from(new Set(produtos.map(p => p.categoria))).sort();
+    cats.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      categoria.appendChild(opt);
+    });
+  }
+
+  function card(prod) {
+    const el = document.createElement("article");
+    el.className = "card";
+
+    const img = document.createElement("div");
+    img.className = "img";
+    img.innerHTML = prod.imagem
+      ? `<img src="${prod.imagem}" alt="${prod.nome}" style="width:100%;height:100%;object-fit:cover;">`
+      : `<div><b>Tieghi Games</b><br><span style="opacity:.85">Imagem do produto aqui</span></div>`;
+
+    const content = document.createElement("div");
+    content.className = "content";
+    content.innerHTML = `
+      <h3 class="title">${prod.nome}</h3>
+      <div class="meta">${prod.categoria}</div>
+      <div class="price">${prod.preco}</div>
+      <div class="btns">
+        <a class="btn" href="${waLink(prod)}" target="_blank" rel="noopener">Comprar no WhatsApp</a>
+        <a class="btn" href="${prod.instaLink}" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
+    `;
+
+    el.appendChild(img);
+    el.appendChild(content);
+    return el;
+  }
+
+  function render() {
+    const q = busca.value.trim().toLowerCase();
+    const cat = categoria.value;
+
+    const filtrados = produtos.filter(p => {
+      const okBusca = !q || p.nome.toLowerCase().includes(q);
+      const okCat = (cat === "all") || (p.categoria === cat);
+      return okBusca && okCat;
+    });
+
+    grid.innerHTML = "";
+    filtrados.forEach(p => grid.appendChild(card(p)));
+
+    empty.style.display = filtrados.length ? "none" : "block";
+  }
+
+  renderCats();
+  render();
+
+  busca.addEventListener("input", render);
+  categoria.addEventListener("change", render);
+</script>
+</body>
+</html>
